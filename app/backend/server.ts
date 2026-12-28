@@ -1,5 +1,7 @@
 import express from "express";
 import cors from "cors";
+import { usersRouter } from "./routes/user.routes.js";
+import { UserRepository } from "./repositories/user.repository.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -42,6 +44,19 @@ app.get("/", (_req, res) => {
 app.get("/health", (_req, res) => {
   res.status(200).json({ status: "ok" });
 });
+
+app.use("/users", usersRouter);
+
+// v0 alpha: beginner-friendly example — processes the request directly without Service/DTO layers
+app.get("/v0-alpha/users", async (_req, res) => {
+  try {
+    const users = await UserRepository.findAll();
+    res.status(200).json(users);
+  } catch (error) {
+    res.status(500).json({ error: error instanceof Error ? error.message : "Failed to fetch users" });
+  }
+});
+
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
