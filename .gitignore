@@ -11,8 +11,17 @@ node_modules
 dist
 dist-ssr
 *.local
+
+# dotenvx
 .env
+.env.keys
+.env.local
+.env.*.local
 !.env.example
+
+# Supabase
+.branches
+.temp
 
 # Editor directories and files
 .vscode/*
