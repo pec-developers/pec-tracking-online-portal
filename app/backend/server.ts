@@ -9,17 +9,26 @@ const isProduction =
   process.env.APP_ENV === "production" ||
   process.env.RENDER_GIT_BRANCH === "main";
 
-// Allow cross-origin requests only from the configured frontend URL (strip trailing slash if any)
+// Allow cross-origin requests from FRONTEND_URL (strip trailing slash if any)
 const FRONTEND_URL = (
   process.env.FRONTEND_URL || "http://localhost:3000"
 ).replace(/\/$/, "");
 
+// In development, also allow Vercel preview deployments like https://pectop-*.vercel.app
+const DEV_VERCEL_ORIGIN_PATTERN = /^https:\/\/pectop-[a-z0-9-]+\.vercel\.app$/;
+
+const isAllowedOrigin = (origin?: string): boolean => {
+  // Permit direct requests with no Origin header (browser address bar, curl, health checks)
+  if (!origin) return true;
+  if (origin === FRONTEND_URL) return true;
+  return !isProduction && DEV_VERCEL_ORIGIN_PATTERN.test(origin);
+};
+
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Permit direct requests with no Origin header (browser address bar, curl, health checks)
-      const isAllowed = !origin || origin === FRONTEND_URL;
-      callback(isAllowed ? null : new Error("Not allowed by CORS"), isAllowed);
+      const allowed = isAllowedOrigin(origin);
+      callback(allowed ? null : new Error("Not allowed by CORS"), allowed);
     },
   })
 );
