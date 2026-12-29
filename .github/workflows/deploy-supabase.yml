@@ -41,7 +41,7 @@ jobs:
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
-        run: supabase db push --remote --yes
+        run: supabase db push --remote --yes ${{ github.ref_name == 'dev' && '--include-seed' || '' }}
 
       # Uncomment if you add Edge Functions under app/backend/supabase/functions
       # - name: Deploy Edge Functions
