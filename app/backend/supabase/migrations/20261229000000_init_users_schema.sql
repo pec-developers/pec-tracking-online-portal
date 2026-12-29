@@ -13,3 +13,6 @@ CREATE TABLE "users" (
 
     CONSTRAINT "users_pkey" PRIMARY KEY ("id")
 );
+
+GRANT USAGE ON SCHEMA public TO service_role;
+GRANT ALL ON TABLE "public"."users" TO service_role;
