@@ -3,7 +3,7 @@ CREATE TYPE "Role" AS ENUM ('STUDENT', 'FACULTY', 'PARENT', 'ADMIN');
 
 -- CreateTable
 CREATE TABLE "users" (
-    "id" TEXT NOT NULL,
+    "id" TEXT NOT NULL UNIQUE,
     "name" TEXT NOT NULL,
     "passwordHash" TEXT NOT NULL,
     "role" "Role" NOT NULL DEFAULT 'STUDENT',
