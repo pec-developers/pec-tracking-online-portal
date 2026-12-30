@@ -3,7 +3,7 @@ CREATE TYPE "Role" AS ENUM ('STUDENT', 'FACULTY', 'PARENT', 'ADMIN');
 
 -- CreateTable
 CREATE TABLE "users" (
-    "id" TEXT NOT NULL,
+    "id" TEXT NOT NULL UNIQUE,
     "name" TEXT NOT NULL,
     "passwordHash" TEXT NOT NULL,
     "role" "Role" NOT NULL DEFAULT 'STUDENT',
@@ -13,3 +13,6 @@ CREATE TABLE "users" (
 
     CONSTRAINT "users_pkey" PRIMARY KEY ("id")
 );
+
+GRANT USAGE ON SCHEMA public TO service_role;
+GRANT ALL ON TABLE "public"."users" TO service_role;
